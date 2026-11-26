@@ -20,8 +20,8 @@ DHT dht(DHTPIN, DHTTYPE);
 NewPing sonar(trigger, echo, max_distancia);
 
 //Enter your SSID and PASSWORD
-const char* ssid = "Rede";
-const char* password = "Senha";
+const char* ssid = "ETEC_Professor";
+const char* password = "e1ec9403";
  
 void handleRoot() {
  String s = MAIN_page; //Read HTML contents

@@ -70,20 +70,25 @@ void loop() {
   Serial.println(" cm");
 
   // 3. Controle do Semáforo baseado na distância
-  if (distancia > 0 && distancia <= 50) { // Garante que leituras zeradas/erros não acionem o vermelho
+  if (distancia > 0 && distancia <= 8) { // Garante que leituras zeradas/erros não acionem o vermelho
     digitalWrite(PIN_VERMELHO, HIGH);
     digitalWrite(PIN_AMARELO, LOW);
     digitalWrite(PIN_VERDE, LOW);
   } 
-  else if (distancia > 50 && distancia <= 100) {
+  else if (distancia > 8 && distancia <= 15) {
     digitalWrite(PIN_VERMELHO, LOW);
     digitalWrite(PIN_AMARELO, HIGH);
     digitalWrite(PIN_VERDE, LOW);
   } 
-  else {
+   else if (distancia > 15 && distancia <= 25) {
     digitalWrite(PIN_VERMELHO, LOW);
     digitalWrite(PIN_AMARELO, LOW);
     digitalWrite(PIN_VERDE, HIGH);
+  } 
+  else {
+    digitalWrite(PIN_VERMELHO, LOW);
+    digitalWrite(PIN_AMARELO, LOW);
+    digitalWrite(PIN_VERDE, LOW);
   }
 
   delay(60); // Pequeno intervalo recomendado entre leituras do HC-SR04
